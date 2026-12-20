@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: config-server
+
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/Ishi2001/Microservices-learning-ecom-config-server
+          username: Ishi2001
+          password: ${GITHUB_TOKEN}
+          default-label: master
+
+
+server:
+  port: 8888
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+

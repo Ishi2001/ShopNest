@@ -1,0 +1,27 @@
+# Build output
+**/target/
+**/bin/
+*.class
+*.jar
+
+# IDE files
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+
+# Test and application logs
+*.log
+
+# Local secrets and environment-specific configuration
+.env
+.env.*
+!.env.example
+**/application-local.properties
+**/application-prod.properties
+
+# Local tools and OS files
+.DS_Store
+Thumbs.db
+
