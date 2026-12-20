@@ -1,4 +1,4 @@
-# E-Commerce Microservices Project
+# ShopNest
 
 This project is a Spring Boot microservices e-commerce application. Requests normally enter through the API Gateway, while each business service owns its own data and communicates with other services through Eureka-discovered Feign clients.
 
