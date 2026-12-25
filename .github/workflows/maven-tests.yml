@@ -40,4 +40,6 @@ jobs:
           cache-dependency-path: ${{ matrix.service }}/pom.xml
 
       - name: Run tests
-        run: ./mvnw --batch-mode test
+        run: |
+          chmod +x mvnw
+          ./mvnw --batch-mode test
