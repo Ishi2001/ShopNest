@@ -61,6 +61,26 @@ pipeline {
                 '''
             }
         }
+
+        stage('Deploy to local Docker Compose') {
+            when {
+                branch 'main'
+            }
+
+            steps {
+                powershell '''
+                    $ErrorActionPreference = 'Stop'
+
+                    docker compose --env-file "C:\\Users\\Ishit\\Desktop\\ShopNest\\.env" up -d --pull never
+
+                    if ($LASTEXITCODE -ne 0) {
+                        throw "Docker Compose deployment failed"
+                    }
+
+                    docker compose ps
+                '''
+            }
+        }
     }
 
     post {
