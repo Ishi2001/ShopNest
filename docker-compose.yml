@@ -144,6 +144,11 @@ services:
     environment:
       <<: *service-environment
       SPRING_APPLICATION_NAME: cart-service
+      SPRING_PROFILES_ACTIVE: dev
+      CART_DB_URL: ${CART_DB_URL}
+      DB_USERNAME: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      EUREKA_URL: ${EUREKA_URL}
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-cart:5432/cart_db
       SERVER_PORT: 9030
     ports:
