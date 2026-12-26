@@ -111,6 +111,11 @@ services:
     environment:
       <<: *service-environment
       SPRING_APPLICATION_NAME: inventory-service
+      SPRING_PROFILES_ACTIVE: dev
+      INVENTORY_DB_URL: ${INVENTORY_DB_URL}
+      DB_USERNAME: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      EUREKA_URL: ${EUREKA_URL}
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-inventory:5432/inventory_db
       SERVER_PORT: 9010
     ports:
@@ -128,6 +133,10 @@ services:
       <<: *service-environment
       SPRING_APPLICATION_NAME: order-service
       SPRING_PROFILES_ACTIVE: dev
+      ORDER_DB_URL: ${ORDER_DB_URL}
+      DB_USERNAME: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      EUREKA_URL: ${EUREKA_URL}
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-order:5432/order_db
       SERVER_PORT: 9020
     ports:
