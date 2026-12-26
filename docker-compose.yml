@@ -200,8 +200,11 @@ services:
     restart: on-failure
     environment:
       SPRING_APPLICATION_NAME: api-gateway
+      SPRING_PROFILES_ACTIVE: dev
       CONFIG_SERVER_URL: http://config-server:8888
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-service:8761/eureka
+      EUREKA_URL: ${EUREKA_URL}
+      JWT_SECRET: ${JWT_SECRET}
       SERVER_PORT: 8080
     ports:
       - "8080:8080"
