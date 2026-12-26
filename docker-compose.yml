@@ -91,8 +91,14 @@ services:
     restart: on-failure
     environment: &service-environment
       SPRING_APPLICATION_NAME: user-service
+      SPRING_PROFILES_ACTIVE: dev
       CONFIG_SERVER_URL: http://config-server:8888
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-service:8761/eureka
+      USER_DB_URL: ${USER_DB_URL}
+      DB_USERNAME: ${DB_USERNAME}
+      EUREKA_URL: ${EUREKA_URL}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRATION: ${JWT_EXPIRATION}
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-user:5432/user_db
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
@@ -111,6 +117,11 @@ services:
     environment:
       <<: *service-environment
       SPRING_APPLICATION_NAME: inventory-service
+      SPRING_PROFILES_ACTIVE: dev
+      INVENTORY_DB_URL: ${INVENTORY_DB_URL}
+      DB_USERNAME: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      EUREKA_URL: ${EUREKA_URL}
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-inventory:5432/inventory_db
       SERVER_PORT: 9010
     ports:
@@ -128,6 +139,10 @@ services:
       <<: *service-environment
       SPRING_APPLICATION_NAME: order-service
       SPRING_PROFILES_ACTIVE: dev
+      ORDER_DB_URL: ${ORDER_DB_URL}
+      DB_USERNAME: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      EUREKA_URL: ${EUREKA_URL}
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-order:5432/order_db
       SERVER_PORT: 9020
     ports:
@@ -165,6 +180,11 @@ services:
     environment:
       <<: *service-environment
       SPRING_APPLICATION_NAME: payment-service
+      SPRING_PROFILES_ACTIVE: dev
+      PAYMENT_DB_URL: ${PAYMENT_DB_URL}
+      DB_USERNAME: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      EUREKA_URL: ${EUREKA_URL}
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-payment:5432/payment_db
       SERVER_PORT: 9040
     ports:
